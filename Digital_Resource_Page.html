@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Literacy Workshop - Digital Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #3498db;
+            color: #3498db;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .tool-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .qr-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .qr-placeholder p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .tool-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            word-break: break-all;
+            font-size: 0.9em;
+        }
+
+        .tool-link:hover {
+            background: #2980b9;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .support-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .support-card.info {
+            border-left-color: #3498db;
+        }
+
+        .support-card.safe {
+            border-left-color: #27ae60;
+        }
+
+        .support-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .support-card .number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .support-card.info .number {
+            color: #3498db;
+        }
+
+        .support-card.safe .number {
+            color: #27ae60;
+        }
+
+        .support-card p {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+
+        .prompts-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .prompt-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .prompt-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ecf0f1;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .prompt-card:hover {
+            background: #e8f4f8;
+            border-color: #3498db;
+        }
+
+        .prompt-card .category {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .prompt-card p {
+            font-size: 0.95em;
+            color: #2c3e50;
+            line-height: 1.5;
+            font-family: 'Courier New', monospace;
+        }
+
+        .copy-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: background 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .copy-btn:hover {
+            background: #229954;
+        }
+
+        .safety-rules {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin-bottom: 30px;
+        }
+
+        .safety-rules h2 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .safety-rules ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .safety-rules li {
+            padding: 10px 0;
+            color: #856404;
+            border-bottom: 1px solid #ffeaa7;
+        }
+
+        .safety-rules li:last-child {
+            border-bottom: none;
+        }
+
+        .safety-rules li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .download-section {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #28a745;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .download-section h2 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        footer {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 40px;
+            color: #7f8c8d;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .note {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+            margin: 20px 0;
+            color: #1565c0;
+        }
+
+        .scam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .scam-item {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+        }
+
+        .scam-item h4 {
+            color: #c62828;
+            margin-bottom: 8px;
+        }
+
+        .scam-item p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .print-btn {
+            background: #9c27b0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .print-btn:hover {
+            background: #7b1fa2;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .tabs, .print-btn, .download-section {
+                display: none;
+            }
+
+            .tool-card, .support-card, .prompts-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖 AI Literacy Workshop</h1>
+        <p>Your Digital Resource Hub</p>
+        <p style="font-size: 0.95em; margin-top: 10px;">Access tools, support, and learning resources anytime</p>
+    </header>
+
+    <div class="container">
+        <button class="print-btn" onclick="window.print()">🖨️ Print This Page</button>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('tools')">🔧 AI Tools</button>
+            <button class="tab-btn" onclick="showTab('prompts')">💡 Prompt Library</button>
+            <button class="tab-btn" onclick="showTab('support')">🆘 Support & Help</button>
+            <button class="tab-btn" onclick="showTab('safety')">🛡️ Safety Rules</button>
+        </div>
+
+        <!-- TAB 1: AI TOOLS -->
+        <div id="tools" class="tab-content active">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Access AI Tools</h2>
+
+            <div class="tools-grid">
+                <!-- ChatGPT -->
+                <div class="tool-card">
+                    <h3>💬 ChatGPT</h3>
+                    <p>Most popular. Good for most questions.</p>
+                    <div class="qr-placeholder">
+                        <p>📱 Scan QR code or click link below</p>
+                    </div>
+                    <a href="https://chatgpt.com" class="tool-link" target="_blank">https://chatgpt.com</a>
+                    <p style="margin-top: 15px; font-size: 0.9em; color: #7f8c8d;">
+                        <strong>Free:</strong> Yes<br>
+                        <strong>Best for:</strong> Beginners, general questions
+                    </p>
+                </div>
+
+                <!-- Claude -->
+                <div class="tool-card">
+                    <h3>🧠 Claude</h3>
+                    <p>Very careful. Good for important writing.</p>
+                    <div class="qr-placeholder">
+                        <p>📱 Scan QR code or click link below</p>
+                    </div>
+                    <a href="https://claude.ai" class="tool-link" target="_blank">https://claude.ai</a>
+                    <p style="margin-top: 15px; font-size: 0.9em; color: #7f8c8d;">
+                        <strong>Free:</strong> Yes<br>
+                        <strong>Best for:</strong> Job letters, detailed help
+                    </p>
+                </div>
+
+                <!-- Perplexity -->
+                <div class="tool-card">
+                    <h3>🔍 Perplexity</h3>
+                    <p>Finds information with links.</p>
+                    <div class="qr-placeholder">
+                        <p>📱 Scan QR code or click link below</p>
+                    </div>
+                    <a href="https://perplexity.ai" class="tool-link" target="_blank">https://perplexity.ai</a>
+                    <p style="margin-top: 15px; font-size: 0.9em; color: #7f8c8d;">
+                        <strong>Free:</strong> Yes<br>
+                        <strong>Best for:</strong> Research, checking facts
+                    </p>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>💡 Tip:</strong> Pick ONE tool and use it regularly. You don't need all three. All are free and work on phone or computer.
+            </div>
+
+            <div class="prompts-section">
+                <h3 style="color: #2c3e50;">🆘 How to Generate QR Codes</h3>
+                <p style="margin-bottom: 15px;">If you're printing this or need QR codes, use a free QR code generator:</p>
+                <ol style="margin-left: 20px;">
+                    <li>Go to: <strong>https://qr-code-generator.com</strong></li>
+                    <li>Paste the link (e.g., https://chatgpt.com)</li>
+                    <li>Click "Create QR Code"</li>
+                    <li>Download or print</li>
+                    <li>Share with workshop participants!</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- TAB 2: PROMPT LIBRARY -->
+        <div id="prompts" class="tab-content">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Ready-to-Use Prompts</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Copy and paste these into ChatGPT, Claude or Perplexity. Just fill in the [brackets] with your info!</p>
+
+            <div class="prompts-section">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">📚 FOR KIDS' HOMEWORK</h3>
+                <div class="prompt-list">
+                    <div class="prompt-card">
+                        <span class="category">EXPLAIN</span>
+                        <p>"You are a patient teacher. Explain this homework question in very simple English for a [AGE]-year-old: '[HOMEWORK QUESTION]'. Do not give the answer. Just explain what the teacher is asking."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category">FEEDBACK</span>
+                        <p>"You are a kind teacher. This is my child's answer: '[ANSWER]'. Please give gentle feedback in simple English and one suggestion to make it better."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category">PRACTICE</span>
+                        <p>"Create [NUMBER] practice questions for a child in Year [YEAR] about [TOPIC]. Make them easy and fun. Then give the answers at the end."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompts-section">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">💼 FOR JOB SEEKING</h3>
+                <div class="prompt-list">
+                    <div class="prompt-card">
+                        <span class="category" style="background: #e74c3c;">RESUME</span>
+                        <p>"You are a friendly career coach in Australia. Help me write a simple resume. My skills are: [LIST SKILLS]. My experience is: [LIST EXPERIENCE]. Use simple English and bullet points. Do not include my full name or address."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category" style="background: #e74c3c;">COVER LETTER</span>
+                        <p>"I found this job ad: [PASTE JOB AD]. I have experience with: [LIST]. Write a short cover letter in simple English (2-3 short paragraphs). Do not include my full address or personal details."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category" style="background: #e74c3c;">INTERVIEW</span>
+                        <p>"You are a job interviewer for a [JOB TYPE] position in Australia. Ask me one question at a time. I will answer. Then give me feedback in simple English on how I could answer better."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompts-section">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">💰 FOR MONEY & BILLS</h3>
+                <div class="prompt-list">
+                    <div class="prompt-card">
+                        <span class="category" style="background: #f39c12;">BILLS</span>
+                        <p>"Explain this bill in very simple English. What is the total amount I owe? When must I pay? How do I pay? Here is the bill: [PASTE BILL TEXT]"</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category" style="background: #f39c12;">BUDGET</span>
+                        <p>"Create a very simple weekly budget for a family of [NUMBER] living in [CITY]. Show how much for rent, food, transport, utilities and savings. Use easy numbers and explain in simple English."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category" style="background: #f39c12;">WORDS</span>
+                        <p>"Explain the difference between '[MONEY WORD 1]' and '[MONEY WORD 2]' in simple English. Give a real-life example."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompts-section">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">🌍 FOR ENGLISH & TRANSLATION</h3>
+                <div class="prompt-list">
+                    <div class="prompt-card">
+                        <span class="category" style="background: #9b59b6;">TRANSLATE</span>
+                        <p>"Translate this into polite Australian English: '[YOUR MESSAGE IN HOME LANGUAGE OR SIMPLE ENGLISH]'"</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category" style="background: #9b59b6;">PRACTICE</span>
+                        <p>"You are a patient English teacher. Ask me one easy question at a time about my day. I will answer. Correct my answers gently and explain mistakes in simple English."</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                    <div class="prompt-card">
+                        <span class="category" style="background: #9b59b6;">SIMPLIFY</span>
+                        <p>"Rewrite this in simple English (for someone learning English): '[COMPLEX TEXT]'"</p>
+                        <button class="copy-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>📌 Remember:</strong> Fill in the [BRACKETS] with your own information. Don't paste private details like visa numbers or addresses!
+            </div>
+        </div>
+
+        <!-- TAB 3: SUPPORT & HELP -->
+        <div id="support" class="tab-content">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Support Services & When to Call</h2>
+
+            <div class="support-grid">
+                <!-- Emergency -->
+                <div class="support-card">
+                    <h3>🚨 EMERGENCY</h3>
+                    <div class="number">000</div>
+                    <p><strong>When:</strong> Police, ambulance, fire, or life-threatening danger</p>
+                    <p><strong>Available:</strong> 24/7</p>
+                    <p><strong>Cost:</strong> Free</p>
+                </div>
+
+                <!-- DV Support -->
+                <div class="support-card">
+                    <h3>💔 Family Violence</h3>
+                    <div class="number">1800 737 732</div>
+                    <p><strong>When:</strong> You feel unsafe or scared in a relationship</p>
+                    <p><strong>Available:</strong> 24/7 Confidential</p>
+                    <p><strong>Cost:</strong> Free</p>
+                </div>
+
+                <!-- Mental Health -->
+                <div class="support-card safe">
+                    <h3>💚 Need to Talk</h3>
+                    <div class="number">13 11 14</div>
+                    <p><strong>When:</strong> Feeling sad, lonely, overwhelmed or just need someone to listen</p>
+                    <p><strong>Available:</strong> 24/7 (Lifeline)</p>
+                    <p><strong>Cost:</strong> Free call</p>
+                </div>
+
+                <!-- Scams -->
+                <div class="support-card info">
+                    <h3>⚠️ Been Scammed?</h3>
+                    <div class="number">1300 795 995</div>
+                    <p><strong>When:</strong> You think you've been scammed or defrauded</p>
+                    <p><strong>Available:</strong> ACCC (Australian Consumer agency)</p>
+                    <p><strong>Cost:</strong> Free call</p>
+                </div>
+
+                <!-- Financial Help -->
+                <div class="support-card info">
+                    <h3>💵 Money Problems?</h3>
+                    <a href="https://www.financialcounsellingaustralia.org.au" style="color: #3498db; text-decoration: none;" target="_blank">Financial Counselling Australia</a>
+                    <p style="margin-top: 10px;"><strong>When:</strong> Struggling with bills, debt, or money decisions</p>
+                    <p><strong>Cost:</strong> Free counselling available</p>
+                    <p><strong>Tip:</strong> Ask your community centre or library for local services</p>
+                </div>
+
+                <!-- Community -->
+                <div class="support-card safe">
+                    <h3>🤝 Community Support</h3>
+                    <p><strong>When:</strong> Need help with digital skills, language, jobs, or settling in Australia</p>
+                    <p style="margin-top: 10px;"><strong>Ask at:</strong></p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Your local library</li>
+                        <li>Community centre</li>
+                        <li>Migrant resource centre</li>
+                        <li>Women's centre</li>
+                        <li>Neighbourhood house</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="note" style="margin-top: 30px; background: #e8f5e9; border-left-color: #4caf50; color: #2e7d32;">
+                <strong>💪 Important:</strong> Calling for help is brave, not weak. Many people have called these numbers. You are NOT alone. There is NO shame. These services exist because people like you need them.
+            </div>
+        </div>
+
+        <!-- TAB 4: SAFETY RULES -->
+        <div id="safety" class="tab-content">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Keep Yourself Safe Online</h2>
+
+            <div class="safety-rules">
+                <h2 style="margin-bottom: 20px;">🛡️ Three Golden Safety Rules</h2>
+                <ul>
+                    <li><strong>Rule 1:</strong> Do NOT share your full name, address, ID number, or visa details with AI. AI is like a public noticeboard. Once you type it, anyone could see it.</li>
+                    <li><strong>Rule 2:</strong> Do NOT tell AI about abuse, violence, or trauma. Only real people can help with this. Please talk to a counsellor or call a support line.</li>
+                    <li><strong>Rule 3:</strong> Always check important information (jobs, money, laws) with a REAL PERSON or trusted website. Never only believe AI.</li>
+                </ul>
+            </div>
+
+            <div class="prompts-section">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">⚠️ Spot & Avoid Online Scams</h3>
+
+                <div class="scam-grid">
+                    <div class="scam-item">
+                        <h4>🎯 Fake Jobs</h4>
+                        <p><strong>Message:</strong> "Earn money from home! $$$"<br>
+                        <strong>Red flag:</strong> They ask you to buy something first<br>
+                        <strong>✋ STOP</strong> – Real jobs don't make you buy things</p>
+                    </div>
+
+                    <div class="scam-item">
+                        <h4>🏛️ Government Trick</h4>
+                        <p><strong>Message:</strong> "You owe tax" or "Update visa"<br>
+                        <strong>Red flag:</strong> They ask for money via email<br>
+                        <strong>✋ STOP</strong> – Government doesn't ask this way</p>
+                    </div>
+
+                    <div class="scam-item">
+                        <h4>💔 Romance Scam</h4>
+                        <p><strong>Message:</strong> Someone online falls in love, asks for money<br>
+                        <strong>Red flag:</strong> Real relationships don't ask for money online<br>
+                        <strong>✋ STOP</strong> – This is a scam</p>
+                    </div>
+
+                    <div class="scam-item">
+                        <h4>🎁 Prize/Lottery</h4>
+                        <p><strong>Message:</strong> "You won! Send [$$] to claim"<br>
+                        <strong>Red flag:</strong> You never entered<br>
+                        <strong>✋ STOP</strong> – Real prizes don't work this way</p>
+                    </div>
+
+                    <div class="scam-item">
+                        <h4>💳 Payment Problem</h4>
+                        <p><strong>Message:</strong> "Your card failed, update details"<br>
+                        <strong>Red flag:</strong> Link to fake website<br>
+                        <strong>✋ STOP</strong> – Bank won't ask this way</p>
+                    </div>
+                </div>
+
+                <div style="background: #c8e6c9; padding: 20px; border-radius: 8px; border-left: 4px solid #4caf50; margin-top: 20px;">
+                    <h4 style="color: #1b5e20; margin-bottom: 10px;">✅ If You Get Scammed</h4>
+                    <ol style="color: #1b5e20; margin-left: 20px;">
+                        <li>Tell your bank immediately</li>
+                        <li>Call police: 000</li>
+                        <li>Call ACCC: 1300 795 995</li>
+                        <li>Tell someone you trust</li>
+                        <li><strong>💪 Remember: There is NO shame</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="note" style="margin-top: 30px;">
+                <strong>🤔 When in doubt:</strong> If something feels wrong or too good to be true, it probably is. Ask a real person (friend, family, community worker) before giving money or information.
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Section -->
+    <div class="download-section">
+        <h2>📥 Download & Print</h2>
+        <p style="margin-bottom: 15px;">Use the print button at the top to download this page as a PDF, or save individual sections:</p>
+        <button class="download-btn" onclick="printPrompts()">📋 Print Prompt Library</button>
+        <button class="download-btn" onclick="printSafety()">🛡️ Print Safety Rules</button>
+        <button class="download-btn" onclick="printSupport()">🆘 Print Support Numbers</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Trauma-Informed AI Literacy Workshop</strong></p>
+        <p>For women with English as a second language</p>
+        <p style="margin-top: 15px; font-size: 0.9em;">Resources created with care. You've got this! 💪</p>
+        <p style="margin-top: 15px; border-top: 1px solid #ecf0f1; padding-top: 15px; font-size: 0.9em;">Last updated: March 2026 | All links verified | All services confidential | Free to share</p>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active', 'fade-in'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active', 'fade-in');
+            }
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function copyToClipboard(element) {
+            const promptText = element.parentElement.querySelector('p').textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                element.textContent = '✓ Copied!';
+                element.style.background = '#27ae60';
+                setTimeout(() => {
+                    element.textContent = '📋 Copy';
+                    element.style.background = '#27ae60';
+                }, 2000);
+            }).catch(() => {
+                alert('Please copy manually: ' + promptText);
+            });
+        }
+
+        function printPrompts() {
+            alert('Click the purple "Print" button above to save this page as a PDF!');
+        }
+
+        function printSafety() {
+            alert('Click the purple "Print" button above to save this page as a PDF!');
+        }
+
+        function printSupport() {
+            alert('Click the purple "Print" button above to save this page as a PDF!');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+                const activeIndex = buttons.findIndex(btn => btn.classList.contains('active'));
+                let newIndex;
+
+                if (e.key === 'ArrowRight') {
+                    newIndex = (activeIndex + 1) % buttons.length;
+                } else {
+                    newIndex = (activeIndex - 1 + buttons.length) % buttons.length;
+                }
+
+                buttons[newIndex].click();
+            }
+        });
+    </script>
+</body>
+</html>
